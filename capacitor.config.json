@@ -3,7 +3,7 @@
   "appName": "BF IA",
   "webDir": "www",
   "server": {
-    "url": "https://ia-unificada-bf.vercel.app",
+    "url": "https://bf.vercel.app",
     "cleartext": false
   },
   "android": {

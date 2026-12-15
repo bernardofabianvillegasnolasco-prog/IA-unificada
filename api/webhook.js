@@ -66,7 +66,7 @@ export default async function handler(req, res) {
     if (texto === 'bf tareas' || texto === 'bf resumen' || texto === 'bf clima') {
       const t = await kvGet(KEY_TAREAS);
       const c = await fetch('https://api.open-meteo.com/v1/forecast?latitude=33.4484&longitude=-112.0740&current=temperature_2m&timezone=America/Phoenix').then(r => r.json());
-      const r = await fetch('https://ia-unificada-bf.vercel.app/api/cerebro', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt: `Resumen del día para BF. Clima ${c.current.temperature_2m} grados en Phoenix. Tareas: ${t.join(', ') || 'sin tareas'}. Que sea corto y estilo mexicano.`, historial: [] }) }).then(r => r.json());
+      const r = await fetch('https://bf.vercel.app/api/cerebro', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt: `Resumen del día para BF. Clima ${c.current.temperature_2m} grados en Phoenix. Tareas: ${t.join(', ') || 'sin tareas'}. Que sea corto y estilo mexicano.`, historial: [] }) }).then(r => r.json());
       await send(`📋 RESUMEN COPILOTO BF\n\n🌤️ Phoenix: ${c.current.temperature_2m}°C\n📋 Tareas (${t.length}):\n${t.map((x,i) => `${i+1}. ${x}`).join('\n') || 'Sin tareas'}\n\n🧠 ${r.text}`);
       return res.status(200).json({ ok: true });
     }
@@ -75,7 +75,7 @@ export default async function handler(req, res) {
 // --- FB POST ---
 if (texto.startsWith('bf post fb ')) {
   const contenido = prompt.slice(11).trim();
-  const r = await fetch('https://ia-unificada-bf.vercel.app/api/post-fb', {
+  const r = await fetch('https://bf.vercel.app/api/post-fb', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ texto: contenido })
@@ -102,7 +102,7 @@ if (texto.startsWith('bf post fb ')) {
     if (!prompt) return res.status(200).json({ ok: true });
     if (texto.startsWith('bf ia ')) prompt = prompt.slice(6);
 
-    const r = await fetch('https://ia-unificada-bf.vercel.app/api/cerebro', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt, historial: [{ role: 'user', content: prompt }] }) }).then(r => r.json());
+    const r = await fetch('https://bf.vercel.app/api/cerebro', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt, historial: [{ role: 'user', content: prompt }] }) }).then(r => r.json());
     const respuesta = r.text || 'No me respondió mi cerebro.';
     await send(`🤖 COPILOTO BF - CEREBRO [${r.cerebro || 'BF x13'}]:\n\n${respuesta}`);
 

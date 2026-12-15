@@ -10,7 +10,7 @@
 - Reglas: RAE, sin nombrar simbolos, sin plebe/mijo/fierro
 
 ## 3. INFRAESTRUCTURA
-- Vercel - https://ia-unificada-bf.vercel.app
+- Vercel - https://bf.vercel.app
 - Termux - dalia_termux.py / hablar_dalia.sh
 - Upstash Redis - base de memoria
 

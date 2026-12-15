@@ -18,7 +18,7 @@ export default async function handler(req, res) {
 
   return res.status(200).json({
     ok: true,
-    project: "IA-unificada",
+    project: "bf",
     version: "v4.0.39",
     cerebro: "BF x13 - Groq + MEMORIA",
     status: hasGroq ? "Copilot Activo x9 ULTRA - 【entity-META¦canonical_name=META】 incluido" : "SIN KEY",
@@ -26,9 +26,9 @@ export default async function handler(req, res) {
     models: models,
     total_modelos: models.length,
     endpoints: {
-      status: "https://ia-unificada.vercel.app/api/status",
-      cerebro: "https://ia-unificada.vercel.app/api/cerebro",
-      web: "https://ia-unificada.vercel.app/"
+      status: "https://bf.vercel.app/api/status",
+      cerebro: "https://bf.vercel.app/api/cerebro",
+      web: "https://bf.vercel.app/"
     },
     time: new Date().toISOString()
   });

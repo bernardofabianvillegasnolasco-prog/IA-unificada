@@ -31,7 +31,7 @@ const statusEl = document.getElementById('status');
 let historial = [];
 
 // 1. Verificar que Vercel está vivo
-fetch('https://ia-unificada-bf.vercel.app/api/status')
+fetch('https://bf.vercel.app/api/status')
   .then(r => r.json())
   .then(j => { statusEl.textContent = 'en línea • ' + j.cerebro; })
   .catch(() => { statusEl.textContent = 'sin conexión, revisa Vercel'; });
@@ -52,7 +52,7 @@ form.onsubmit = async (e) => {
   chat.scrollTop = chat.scrollHeight;
 
   try {
-    const res = await fetch('https://ia-unificada-bf.vercel.app/api/cerebro', {
+    const res = await fetch('https://bf.vercel.app/api/cerebro', {
       method: 'POST',
       headers: {'Content-Type':'application/json'},
       body: JSON.stringify({ prompt: texto, historial: historial })

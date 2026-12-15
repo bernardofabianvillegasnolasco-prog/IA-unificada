@@ -62,7 +62,7 @@ if (out.includes("Error") || out.includes("Failed")) {
   run("vercel --prod --yes");
   log("Rollback hecho");
 } else {
-  run("vercel alias set https://ia-unificada-bf.vercel.app ia-unificada.vercel.app");
+  run("vercel alias set https://bf.vercel.app bf.vercel.app");
   run("git add -A");
   run("git commit -m 'BF: auto-mejora aplicada por bot-auto' || true");
   run("git push origin master");

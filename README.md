@@ -4,7 +4,7 @@
 > **Lema:** La Higuera a Utah - Más arriba que lo alto
 
 ## 🔥 Inmortales Públicos
-- Principal: https://ia-unificada-bf.vercel.app/api/status
+- Principal: https://bf.vercel.app/api/status
 - Respaldo: https://ia-bf-puev-pogs.vercel.app/api/status
 - Estado: Copilot Activo x9 ULTRA - META incluido
 
